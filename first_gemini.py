@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+
 x = [6.25, 7.35, 8.5, 9.25, 10.75]
 y = [115, 121, 129, 136, 140]
 
@@ -21,3 +23,15 @@ print(slope_coefficient)
 y_intercept = y_mean - (slope_coefficient * x_mean)
 
 print(y_intercept)
+
+# Plot points and linear regression line
+plt.scatter(x, y, color='blue', s=50, label='Data points', zorder=3)
+x_line = [min(x), max(x)]
+y_line = [slope_coefficient * xi + y_intercept for xi in x_line]
+plt.plot(x_line, y_line, color='red', linewidth=2, label='Linear regression')
+plt.xlabel('x')
+plt.ylabel('y')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
