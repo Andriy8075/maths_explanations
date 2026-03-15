@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 import get_line_data
-x = [1, 2, 7, 100, 0.5]
-y = [6, 3, 8, 20, 0]
+# Low-correlation scattered data: y-on-x and x-on-y regressions diverge strongly
+x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+y = [9, 2, 8, 3, 7, 4, 6, 5, 9, 2]
 
 slope_coefficient, y_intercept = get_line_data.get_line_data(x, y)
 slope_coefficient_reversed, y_intercept_reversed = get_line_data.get_line_data(y, x)
